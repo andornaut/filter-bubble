@@ -1,5 +1,8 @@
 # Filter Bubble
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/cdfnpgngpkmlogkkeaafpdahppapgnoo)](https://chromewebstore.google.com/detail/filter-bubble/cdfnpgngpkmlogkkeaafpdahppapgnoo)
+[![Firefox Add-ons](https://img.shields.io/amo/v/filter-bubble)](https://addons.mozilla.org/en-CA/firefox/addon/filter-bubble/)
+[![Test](https://github.com/andornaut/filter-bubble/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/filter-bubble/actions/workflows/test.yml)
 [![Release](https://github.com/andornaut/filter-bubble/actions/workflows/release.yml/badge.svg)](https://github.com/andornaut/filter-bubble/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
