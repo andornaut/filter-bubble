@@ -9,7 +9,6 @@ if (( $# > 1 )); then printf '%s\n' 'Stock checks do not accept extra arguments.
 : "${NODE_IMAGE:?The Makefile declares NODE_IMAGE}"
 stock_begin "${checkout}"
 node_image=
-markdown_image=
 shellcheck_image=
 stock_image node_image "${NODE_IMAGE}"
 unset STOCK_OUTPUT_DIR
@@ -21,13 +20,10 @@ else
     STOCK_NETWORK=bridge stock_run "${node_image}" -- sh tests/container/node "${action}"
 fi
 if [[ ${action} == check || ${action} == lint ]]; then
-    : "${MARKDOWN_IMAGE:?The Makefile declares MARKDOWN_IMAGE}"
     : "${SHELLCHECK_IMAGE:?The Makefile declares SHELLCHECK_IMAGE}"
-    stock_image markdown_image "${MARKDOWN_IMAGE}"
     stock_image shellcheck_image "${SHELLCHECK_IMAGE}"
-    STOCK_NETWORK=bridge stock_run "${markdown_image}" -- sh tests/container/markdown
     stock_readonly "${shellcheck_image}" /bin/shellcheck -x -P SCRIPTDIR \
-        tests/container/stock tests/container/check-stock tests/container/node tests/container/markdown
+        tests/container/stock tests/container/check-stock tests/container/node
 fi
 stock_finish
 if [[ ${action} == build ]]; then

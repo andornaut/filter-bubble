@@ -107,18 +107,10 @@ jobs:
             cp -R /scratch/node/node_modules node_modules
             export PATH="/work/node_modules/.bin:${PATH}"
             export HUSKY=0
-            npx --no-install prettier --check .
-            npx --no-install eslint --max-warnings 0 .
-          '
-          stock_image markdown_image node:24.22.2
-          STOCK_NETWORK=bridge stock_run "${markdown_image}" -- sh -ec '
-            mkdir -p /scratch/markdown
-            cp tests/container/package.json tests/container/package-lock.json /scratch/markdown/
-            npm ci --prefix /scratch/markdown --ignore-scripts --no-audit --no-fund --maxsockets=1 >&2
-            exec /scratch/markdown/node_modules/.bin/markdownlint-cli2
+            npm run lint
           '
           stock_image shellcheck_image koalaman/shellcheck:v0.11.0
           stock_readonly "${shellcheck_image}" /bin/shellcheck -x -P SCRIPTDIR \
             tests/container/stock \
-            tests/container/check-stock tests/container/node tests/container/markdown
+            tests/container/check-stock tests/container/node
           stock_finish

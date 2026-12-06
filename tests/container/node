@@ -14,8 +14,7 @@ export PATH="/work/node_modules/.bin:${PATH}"
 export HUSKY=0
 case "$task" in
 lint)
-    npx --no-install prettier --check .
-    exec npx --no-install eslint --max-warnings 0 .
+    exec npm run lint
     ;;
 test)
     exec npm run test -- --runInBand
