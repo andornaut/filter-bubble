@@ -70,6 +70,17 @@ npm run watch
 The pre-commit hook runs `npx lint-staged --concurrent false` with local Prettier
 and ESLint. It automatically fixes staged files while preserving partial staging.
 
+### Temporary dependency overrides
+
+<!-- CLEANUP (added 2026-12-12): Remove the scoped glob overrides when the installed Jest and test-exclude releases select a patched glob natively. -->
+<!-- WORKAROUND: https://github.com/advisories/GHSA-qxr8-q827-836c -->
+
+The Jest reporters, configuration, runtime, and coverage tooling pin `glob` 14.0.9
+while their declared ranges select older lines affected by [security advisories](https://github.com/advisories/GHSA-qxr8-q827-836c).
+Remove these overrides when the installed upstream packages select a patched
+version on their own. Regenerate the lockfile and run `npm ls glob --all` and
+`make check` to verify the replacement.
+
 ### Android
 
 `npm run start:android` runs the extension on a USB-connected device. See the [Extension Workshop guide](https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/) for the full walkthrough:
