@@ -81,6 +81,14 @@ Remove these overrides when the installed upstream packages select a patched
 version on their own. Regenerate the lockfile and run `npm ls glob --all` and
 `make check` to verify the replacement.
 
+<!-- CLEANUP (added 2026-12-12): Remove the scoped css-what override when the installed extension linter consumers select a patched css-what natively. -->
+<!-- WORKAROUND: https://github.com/advisories/GHSA-9j36-46c5-8qff -->
+
+The extension lint toolchain pins `css-what` 8.1.0 for `cheerio-select` and
+`css-select` under `web-ext` to address [selector parser and serializer advisories](https://github.com/advisories/GHSA-9j36-46c5-8qff).
+Remove the override when those consumers select a patched version on their own.
+Check `npm ls css-what --all` and run `make check`, including extension lint and packaging.
+
 ### Android
 
 `npm run start:android` runs the extension on a USB-connected device. See the [Extension Workshop guide](https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/) for the full walkthrough:
