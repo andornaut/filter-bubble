@@ -65,7 +65,7 @@ jobs:
       - name: Set up Docker
         uses: docker/setup-docker-action@v5.7.0
         with:
-          version: v29.9.3
+          version: v29.10.2
 
       # A tag the version files disagree with would publish a release named for
       # one version holding a zip built as another. manifest.test.js keeps

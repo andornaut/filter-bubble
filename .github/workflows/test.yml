@@ -50,7 +50,7 @@ jobs:
       - name: Set up Docker
         uses: docker/setup-docker-action@v5.7.0
         with:
-          version: v29.9.3
+          version: v29.10.2
 
       - name: Run tests
         shell: bash
@@ -88,7 +88,7 @@ jobs:
       - name: Set up Docker
         uses: docker/setup-docker-action@v5.7.0
         with:
-          version: v29.9.3
+          version: v29.10.2
 
       - name: Lint
         shell: bash
@@ -109,7 +109,7 @@ jobs:
             export HUSKY=0
             npm run lint
           '
-          stock_image shellcheck_image koalaman/shellcheck:v0.11.0
+          stock_image shellcheck_image koalaman/shellcheck:v0.12.0
           stock_readonly "${shellcheck_image}" /bin/shellcheck -x -P SCRIPTDIR \
             tests/container/stock \
             tests/container/check-stock tests/container/node
