@@ -76,7 +76,7 @@
     },
     "web-ext": {
       ".": "$web-ext",
-      "addons-linter@10.14.0": {
+      "addons-linter@10.17.0": {
         "cheerio@1.2.0": {
           "cheerio-select@2.1.0": {
             "css-what": "8.1.0",
