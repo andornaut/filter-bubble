@@ -57,7 +57,7 @@
     "markdownlint-cli2": "0.24.2",
     "prettier": "^3.10.1",
     "size-limit": "^14.0.0",
-    "web-ext": "^10.8.0"
+    "web-ext": "^10.10.0"
   },
   "//": "WORKAROUND: https://github.com/advisories/GHSA-g3hv-75wg-m249 requires patched minimatch for affected dependency ranges. Remove this override when upstream dependencies require patched versions without it.",
   "overrides": {
