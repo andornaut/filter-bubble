@@ -19,8 +19,7 @@ export const plugins = {
 // it reads well over a source file's object literals and fights build scripts,
 // where argument order and option order carry meaning that alphabet does not.
 export const sourceRules = {
-  // Correctness rules first by name, then the ones about shape. Alphabetical
-  // because sort-keys below applies to this file too.
+  // Alphabetical because sort-keys below applies to this file too.
   "array-callback-return": "error",
   "consistent-return": "error",
   curly: "error",
