@@ -52,26 +52,8 @@ jobs:
         with:
           version: v29.10.2
 
-      - name: Run tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          source tests/container/stock
-          stock_begin "$PWD"
-          unset STOCK_OUTPUT_DIR
-          stock_image node_image "node:$(sed 's/^v//' .nvmrc)"
-          STOCK_NETWORK=bridge stock_run "${node_image}" -- sh -ec '
-            node --version >&2
-            npm --version >&2
-            mkdir -p /scratch/node
-            cp package.json package-lock.json /scratch/node/
-            npm ci --prefix /scratch/node --maxsockets=1 --ignore-scripts --no-audit --no-fund >&2
-            cp -R /scratch/node/node_modules node_modules
-            export PATH="/work/node_modules/.bin:${PATH}"
-            export HUSKY=0
-            npm run test -- --runInBand
-          '
-          stock_finish
+      - name: Run test
+        run: make test
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -90,27 +72,5 @@ jobs:
         with:
           version: v29.10.2
 
-      - name: Lint
-        shell: bash
-        run: |
-          set -euo pipefail
-          source tests/container/stock
-          stock_begin "$PWD"
-          unset STOCK_OUTPUT_DIR
-          stock_image node_image "node:$(sed 's/^v//' .nvmrc)"
-          STOCK_NETWORK=bridge stock_run "${node_image}" -- sh -ec '
-            node --version >&2
-            npm --version >&2
-            mkdir -p /scratch/node
-            cp package.json package-lock.json /scratch/node/
-            npm ci --prefix /scratch/node --maxsockets=1 --ignore-scripts --no-audit --no-fund >&2
-            cp -R /scratch/node/node_modules node_modules
-            export PATH="/work/node_modules/.bin:${PATH}"
-            export HUSKY=0
-            npm run lint
-          '
-          stock_image shellcheck_image koalaman/shellcheck:v0.12.0
-          stock_readonly "${shellcheck_image}" /bin/shellcheck -x -P SCRIPTDIR \
-            tests/container/stock \
-            tests/container/check-stock tests/container/node
-          stock_finish
+      - name: Run lint
+        run: make lint

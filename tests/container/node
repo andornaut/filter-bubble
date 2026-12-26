@@ -4,10 +4,7 @@ action=${1:?Expected check, lint, test or build}
 case "$action" in check|lint|test|build) ;; *) exit 2 ;; esac
 node --version >&2
 npm --version >&2
-mkdir -p /scratch/node
-cp package.json package-lock.json /scratch/node/
-npm ci --prefix /scratch/node --maxsockets=1 --ignore-scripts --no-audit --no-fund >&2
-cp -R /scratch/node/node_modules node_modules
+npm ci --maxsockets=1 --ignore-scripts --no-audit --no-fund >&2
 run_task() (
     task=$1
 export PATH="/work/node_modules/.bin:${PATH}"
